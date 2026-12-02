@@ -765,4 +765,26 @@
     },
     dateAnchored: true,
   },
+  {
+    id: 'napoleon-emperor-1804',
+    era: 'recent',
+    answer: {
+      year: 1804,
+      margin: 'decade',
+    },
+    par: 5,
+    hints: {
+      es: [
+        'Napoleón Bonaparte se declara **emperador de Francia**',
+        'En el mismo siglo: se inventa la locomotora a vapor, se publica la obra «La Libertad guiando al pueblo», Darwin publica su teoría sobre la evolución',
+        'En los años siguientes, Francia entraría en guerra con prácticamente todas las potencias europeas',
+        'En la misma década: se inventa la primera pila, Napoleón cruza los andes',
+        'Al final de la década en Buenos Aires ocurriría un evento que desembocaría en la independencia de las Provincias Unidas del Río de la Plata',
+      ],
+    },
+    description: {
+      es: 'El **2 de diciembre de 1804** Napoleón Bonaparte es coronado como **emperador de la República Francesa** en la catedral de Notre-Dame en Paris. Evocando la época de Carlomagno, Napoleón buscaba establecer nuevamente su legitimidad como monarca absoluto.',
+    },
+    dateAnchored: true,
+  },
 ]
