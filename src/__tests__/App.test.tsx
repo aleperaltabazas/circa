@@ -99,31 +99,21 @@ describe("App — previous puzzles", () => {
     vi.useRealTimers();
   });
 
-  it("opens a modal listing today plus previous scheduled dates when the button is clicked", async () => {
+  it("opens a calendar modal marking today and earlier scheduled days as playable", async () => {
     render(<App />);
     await screen.findByText(/película argentina/i);
     await userEvent.click(screen.getByRole("button", { name: /ver puzzles anteriores/i }));
     expect(screen.getByText("Puzzles anteriores")).toBeInTheDocument();
-    expect(screen.getByText("25/06")).toBeInTheDocument();
-    expect(screen.getByText("24/06")).toBeInTheDocument();
-    expect(screen.getByText("20/06")).toBeInTheDocument();
-  });
-
-  it("orders puzzle cards oldest-to-newest, with today last", async () => {
-    render(<App />);
-    await screen.findByText(/película argentina/i);
-    await userEvent.click(screen.getByRole("button", { name: /ver puzzles anteriores/i }));
-    const cardDates = screen
-      .getAllByText(/^\d{2}\/06$/)
-      .map((el) => el.textContent);
-    expect(cardDates).toEqual(["20/06", "21/06", "22/06", "23/06", "24/06", "25/06"]);
+    expect(screen.getByRole("button", { name: /^25 —/ })).toHaveAttribute("aria-disabled", "false");
+    expect(screen.getByRole("button", { name: /^20 —/ })).toHaveAttribute("aria-disabled", "false");
+    expect(screen.getByRole("button", { name: /^26 —/ })).toHaveAttribute("aria-disabled", "true");
   });
 
   it("switches the active puzzle when a previous date is selected", async () => {
     render(<App />);
     await screen.findByText(/película argentina/i);
     await userEvent.click(screen.getByRole("button", { name: /ver puzzles anteriores/i }));
-    await userEvent.click(screen.getByText("24/06"));
+    await userEvent.click(screen.getByRole("button", { name: /^24 —/ }));
     expect(await screen.findByText(/jugador de fútbol en Rosario/i)).toBeInTheDocument();
     expect(screen.queryByText(/película argentina/i)).not.toBeInTheDocument();
   });
@@ -132,11 +122,11 @@ describe("App — previous puzzles", () => {
     render(<App />);
     await screen.findByText(/película argentina/i);
     await userEvent.click(screen.getByRole("button", { name: /ver puzzles anteriores/i }));
-    await userEvent.click(screen.getByText("24/06"));
+    await userEvent.click(screen.getByRole("button", { name: /^24 —/ }));
     await screen.findByText(/jugador de fútbol en Rosario/i);
 
     await userEvent.click(screen.getByRole("button", { name: /ver puzzles anteriores/i }));
-    await userEvent.click(screen.getByText("25/06"));
+    await userEvent.click(screen.getByRole("button", { name: /^25 —/ }));
     expect(await screen.findByText(/película argentina/i)).toBeInTheDocument();
   });
 
@@ -144,7 +134,7 @@ describe("App — previous puzzles", () => {
     render(<App />);
     await screen.findByText(/película argentina/i);
     await userEvent.click(screen.getByRole("button", { name: /ver puzzles anteriores/i }));
-    await userEvent.click(screen.getByText("24/06"));
+    await userEvent.click(screen.getByRole("button", { name: /^24 —/ }));
     await screen.findByText(/jugador de fútbol en Rosario/i);
     await userEvent.type(screen.getByRole("spinbutton"), "1987");
     await userEvent.click(screen.getByRole("button", { name: /adivinar/i }));
@@ -153,5 +143,20 @@ describe("App — previous puzzles", () => {
     const persisted = JSON.parse(window.localStorage.getItem("circa")!);
     expect(persisted.stats.currentStreak).toBe(0);
     expect(persisted.history["2026-06-24"].outcome).toBe("won");
+  });
+});
+
+describe("App — no puzzle today", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-06-10T15:00:00Z"));
+    window.localStorage.clear();
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it("still offers the calendar button and can open it", async () => {
+    render(<App />);
+    await userEvent.click(await screen.findByRole("button", { name: /ver puzzles anteriores/i }));
+    expect(screen.getByText("Puzzles anteriores")).toBeInTheDocument();
   });
 });

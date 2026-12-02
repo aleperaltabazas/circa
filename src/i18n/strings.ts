@@ -71,6 +71,15 @@ export const STRINGS = {
       inProgress: "En curso",
       notStarted: "Sin jugar",
     },
+    calendar: {
+      weekdays: ["L", "M", "M", "J", "V", "S", "D"],
+      prevMonth: "Mes anterior",
+      nextMonth: "Mes siguiente",
+      noPuzzle: "No hay puzzle este día",
+      notYet: "Todavía no disponible",
+      hoverPrompt: "Pasá el mouse por un día para ver su primera pista",
+      firstHintLabel: "Primera pista:",
+    },
   },
 } as const;
 

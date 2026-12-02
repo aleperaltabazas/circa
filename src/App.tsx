@@ -7,14 +7,14 @@ import { puzzleNumberFor } from "./game/puzzleNumber";
 import { initialState, reducer } from "./game/reducer";
 import { today, currentYearArt } from "./game/today";
 import { applyResult } from "./game/streak";
-import { previousPuzzleDates } from "./game/previousPuzzles";
 import { load, save, PersistedShape } from "./storage/localStorage";
 import { Locale } from "./i18n/types";
 import { STRINGS } from "./i18n/strings";
 import { Board } from "./ui/Board";
 import { StatsModal } from "./ui/StatsModal";
 import { WelcomeModal } from "./ui/WelcomeModal";
-import { PreviousPuzzlesModal } from "./ui/PreviousPuzzlesModal";
+import { CalendarModal } from "./ui/CalendarModal";
+import { CalendarIcon } from "./ui/icons/CalendarIcon";
 import { TriviaBox } from "./ui/TriviaBox";
 import { getCookie, setCookie } from "./storage/cookies";
 import styles from "./App.module.css";
@@ -60,8 +60,34 @@ export function App() {
     setPersisted(updated);
   }
 
+  const calendarModal = previousOpen && (
+    <CalendarModal
+      todayIso={todayIso}
+      initialDate={selectedDate}
+      schedule={schedule}
+      puzzles={puzzles}
+      history={persisted.history}
+      locale={locale}
+      onSelect={(date) => {
+        setSelectedDate(date);
+        setPreviousOpen(false);
+      }}
+      onClose={() => setPreviousOpen(false)}
+    />
+  );
+
   if (!puzzle || puzzleNumber === null) {
-    return <div className={styles.empty}>{STRINGS[locale].noPuzzle}</div>;
+    return (
+      <>
+        {calendarModal}
+        <div className={styles.empty}>
+          <p>{STRINGS[locale].noPuzzle}</p>
+          <button className={styles.calendarBtn} type="button" onClick={() => setPreviousOpen(true)}>
+            <CalendarIcon /> {STRINGS[locale].previousPuzzles.buttonLabel}
+          </button>
+        </div>
+      </>
+    );
   }
 
   return (
@@ -73,18 +99,7 @@ export function App() {
           onClose={handleWelcomeClose}
         />
       )}
-      {previousOpen && (
-        <PreviousPuzzlesModal
-          dates={[...previousPuzzleDates(todayIso, schedule, 6)].reverse().concat(todayIso)}
-          history={persisted.history}
-          locale={locale}
-          onSelect={(date) => {
-            setSelectedDate(date);
-            setPreviousOpen(false);
-          }}
-          onClose={() => setPreviousOpen(false)}
-        />
-      )}
+      {calendarModal}
       <Game
         key={selectedDate}
         puzzle={puzzle}

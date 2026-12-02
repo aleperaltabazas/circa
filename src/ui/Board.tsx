@@ -10,7 +10,7 @@ import { GuessInput } from "./GuessInput";
 import { LocaleToggle } from "./LocaleToggle";
 import { ParBadge } from "./ParBadge";
 import { MarginBadge } from "./MarginBadge";
-import { HistoryIcon } from "./icons/HistoryIcon";
+import { CalendarIcon } from "./icons/CalendarIcon";
 import styles from "./Board.module.css";
 
 export function Board({
@@ -51,7 +51,7 @@ export function Board({
       </div>
       <div className={styles.previousRow}>
         <button className={styles.previousBtn} type="button" onClick={onOpenPrevious}>
-          <HistoryIcon /> {s.previousPuzzles.buttonLabel}
+          <CalendarIcon /> {s.previousPuzzles.buttonLabel}
         </button>
       </div>
       <div className={styles.contextRow}>
